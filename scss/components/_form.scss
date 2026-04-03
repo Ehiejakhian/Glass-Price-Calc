@@ -17,6 +17,7 @@ fieldset {
     top: 0;
     transform: translateY(-50%);
     background: #fff;
+    font-size: 14px;
   }
   &:focus-within legend {
     color: green;
@@ -24,6 +25,7 @@ fieldset {
   & input {
     outline: none;
     display: flex;
+    font: inherit;
     font-weight: 700;
     font-size: 20px;
     padding: 20px 20px 10px 20px;
@@ -44,7 +46,7 @@ fieldset {
     bottom: 0;
     height: inherit;
     width: 50px;
-    background: rgba(#ccc,.5);
+    background: var(--cream);
     border: 1px solid;
     border-left: 0;
     @include df(center, center);
@@ -73,7 +75,7 @@ fieldset {
     @include df(center, center);
   }
   &__width, &__height, &__qty {
-    display: none;
+    opacity: 0;
   }
 }
 
@@ -94,21 +96,23 @@ fieldset.wrong {
     background: rgba(crimson,.1);
   }
   & + .error {
+    opacity: 1;
     color: crimson;
     @include df(normal, center, row, 5px);
   }
 }
 
 .answer__section {
-  @include df(space-between, center, row wrap, 10px);
+  @include df(normal, normal, column, 10px);
   .answer {
     font-size: 2rem;
     width: 100%;
   }
   &__btns {
-    @include df(normal, center, row wrap, 10px);
-    .reset , .compute,.tabulate,.clear {
-      flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    button {
       @include btn;
     }
   }

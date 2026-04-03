@@ -5,15 +5,13 @@
   .table {
     border-collapse: collapse;
     width: 100%;
-    tr {
-      border-bottom: 1px solid var(--dark-cream);
-    }
     td,th {
       text-align: left;
-      padding: 5px;
+      padding: 10px;
+      border: 1px solid;
     }
     thead {
-      background: var(--medium);
+      background: var(--cream);
       th {
         text-transform: uppercase;
         font-weight: 700;
@@ -27,21 +25,14 @@
         }
         td:first-of-type {
           font-weight: bold;
-          @include df(left, center);
         }
         td:nth-of-type(4) {
           font-weight: bold;
         }
         td:last-of-type {
           font-weight: bold;
-          border: 2px solid;
-          border-radius: 50%;
-          width: 25px;
-          height: 25px;
-          margin: 5px;
           transition: all .3s;
           cursor: pointer;
-          @include df(center, center);
           &:hover {
             background: var(--cream);
           }
@@ -50,6 +41,7 @@
     }
     tfoot {
       font-weight: 700;
+      font-size: 18px;
     }
     &.empty {
       display: none;

@@ -1,22 +1,36 @@
 @charset "UTF-8";
+@font-face {
+  font-family: "cascadia-code";
+  src: url("../../assets/fonts/cascadia-code.ttf");
+}
 :root {
+  --sp: clamp(20px, 5dvw, 10%);
   --text: #000;
   --bg: #fff;
   --cream: beige;
   --dark-cream: #121212;
   --medium: #aaa;
+  --tl: teal;
+  --error: crimson;
+  --correct: goldenrod;
+  --active: blue;
 }
 
 * {
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: Monospace;
-  padding: 20px;
+  font-family: "cascadia-code", Monospace;
+  padding-top: 70px;
 }
 body input, body button {
   font-family: Monospace;
+}
+body form, body .answer__section, body .list {
+  padding: 20px var(--sp);
 }
 
 .heading {
@@ -25,6 +39,199 @@ body input, body button {
   align-items: center;
   flex-flow: row wrap;
   gap: 10px;
+}
+
+header {
+  padding: 20px var(--sp);
+  background: var(--cream);
+  border-bottom: 1px solid var(--medium);
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: normal;
+  align-items: normal;
+  flex-flow: row;
+  gap: 0;
+}
+header .wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-flow: row;
+  gap: 10px;
+}
+@media (min-width: 1100px) {
+  header .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}
+header .logo {
+  display: flex;
+  justify-content: normal;
+  align-items: start;
+  flex-flow: column;
+  gap: 0;
+}
+header #ch {
+  display: none;
+}
+header .overlay {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  transition: all 0.3s;
+  transform: translateY(100%);
+  background: rgba(0, 0, 0, 0.3);
+}
+header .hamburger {
+  transition: all 0.5s;
+  display: flex;
+  justify-content: normal;
+  align-items: normal;
+  flex-flow: column;
+  gap: 4px;
+}
+header .hamburger span {
+  width: 25px;
+  height: 4px;
+  background: #121212;
+}
+header nav {
+  padding: 20px var(--sp);
+  position: fixed;
+  z-index: 7;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  transform: translateY(100%);
+  transition: all 0.5s;
+  background: var(--text);
+  color: var(--text);
+  display: flex;
+  justify-content: normal;
+  align-items: flex-end;
+  flex-flow: column;
+  gap: 20px;
+}
+header nav .close {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: row;
+  gap: 0;
+}
+header nav .close:hover {
+  background: rgba(204, 204, 204, 0.3);
+}
+header nav .close span {
+  width: 25px;
+  height: 3px;
+  background: var(--cream);
+  position: absolute;
+  transform: rotate(45deg);
+}
+header nav .close span:nth-of-type(2) {
+  transform: rotate(-45deg);
+}
+header nav ul {
+  align-self: start;
+  display: flex;
+  justify-content: normal;
+  align-items: start;
+  flex-flow: column;
+  gap: 20px;
+}
+header nav ul li {
+  display: flex;
+  justify-content: normal;
+  align-items: start;
+  flex-flow: column;
+  gap: 20px;
+}
+header nav ul li a {
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
+  font: inherit;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-flow: row;
+  gap: 10px;
+}
+header nav ul li a:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+header #ch:checked ~ nav {
+  transform: translateY(0);
+}
+header #ch:checked ~ .hamburger {
+  opacity: 0;
+}
+header #ch:checked ~ .overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (min-width: 900px) {
+  header .overlay, header .hamburger {
+    display: none;
+  }
+  header nav {
+    padding: 0;
+    position: static;
+    transform: translateY(0);
+    transition: all 0.5s;
+    background: transparent;
+    color: var(--text);
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    flex-flow: row;
+    gap: 20px;
+  }
+  header nav .close {
+    display: none;
+  }
+  header nav ul {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    flex-flow: row;
+    gap: 10px;
+  }
+  header nav ul li:not(:last-of-type) {
+    border-right: 2px solid var(--text);
+    padding-right: 10px;
+  }
+  header nav ul li a {
+    font-size: 14px;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+  header nav ul li a:hover {
+    color: var(--tl);
+  }
 }
 
 form {
@@ -53,6 +260,7 @@ fieldset legend {
   top: 0;
   transform: translateY(-50%);
   background: #fff;
+  font-size: 14px;
 }
 fieldset:focus-within legend {
   color: green;
@@ -60,6 +268,7 @@ fieldset:focus-within legend {
 fieldset input {
   outline: none;
   display: flex;
+  font: inherit;
   font-weight: 700;
   font-size: 20px;
   padding: 20px 20px 10px 20px;
@@ -83,7 +292,7 @@ fieldset::after {
   bottom: 0;
   height: inherit;
   width: 50px;
-  background: rgba(204, 204, 204, 0.5);
+  background: var(--cream);
   border: 1px solid;
   border-left: 0;
   display: flex;
@@ -123,7 +332,7 @@ fieldset:focus-within::after {
   gap: 0;
 }
 .error__width, .error__height, .error__qty {
-  display: none;
+  opacity: 0;
 }
 
 fieldset.wrong input {
@@ -141,6 +350,7 @@ fieldset.wrong::after {
   background: rgba(220, 20, 60, 0.1);
 }
 fieldset.wrong + .error {
+  opacity: 1;
   color: crimson;
   display: flex;
   justify-content: normal;
@@ -151,9 +361,9 @@ fieldset.wrong + .error {
 
 .answer__section {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-flow: row wrap;
+  justify-content: normal;
+  align-items: normal;
+  flex-flow: column;
   gap: 10px;
 }
 .answer__section .answer {
@@ -161,47 +371,54 @@ fieldset.wrong + .error {
   width: 100%;
 }
 .answer__section__btns {
-  display: flex;
-  justify-content: normal;
-  align-items: center;
-  flex-flow: row wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 10px;
 }
-.answer__section__btns .reset, .answer__section__btns .compute, .answer__section__btns .tabulate, .answer__section__btns .clear {
-  flex: 1;
-  border: 2px solid;
-  white-space: nowrap;
-  padding: 5px 10px;
-  text-align: center;
+.answer__section__btns button {
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
   font: inherit;
-  font-weight: 700;
-  font-size: inherit;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-flow: row;
-  gap: 5px;
+  gap: 10px;
 }
-.answer__section__btns .reset:hover, .answer__section__btns .compute:hover, .answer__section__btns .tabulate:hover, .answer__section__btns .clear:hover {
-  background: #ccc;
+.answer__section__btns button:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }
 
 .add {
-  border: 2px solid;
-  white-space: nowrap;
-  padding: 5px 10px;
-  text-align: center;
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
   font: inherit;
-  font-weight: 700;
-  font-size: inherit;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-flow: row;
-  gap: 5px;
+  gap: 10px;
 }
 .add:hover {
-  background: #ccc;
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }
 .add span:first-of-type {
   border: 1px solid;
@@ -222,15 +439,13 @@ fieldset.wrong + .error {
   border-collapse: collapse;
   width: 100%;
 }
-.list .table tr {
-  border-bottom: 1px solid var(--dark-cream);
-}
 .list .table td, .list .table th {
   text-align: left;
-  padding: 5px;
+  padding: 10px;
+  border: 1px solid;
 }
 .list .table thead {
-  background: var(--medium);
+  background: var(--cream);
 }
 .list .table thead th {
   text-transform: uppercase;
@@ -241,35 +456,21 @@ fieldset.wrong + .error {
 }
 .list .table tbody tr td:first-of-type {
   font-weight: bold;
-  display: flex;
-  justify-content: left;
-  align-items: center;
-  flex-flow: row;
-  gap: 0;
 }
 .list .table tbody tr td:nth-of-type(4) {
   font-weight: bold;
 }
 .list .table tbody tr td:last-of-type {
   font-weight: bold;
-  border: 2px solid;
-  border-radius: 50%;
-  width: 25px;
-  height: 25px;
-  margin: 5px;
   transition: all 0.3s;
   cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-flow: row;
-  gap: 0;
 }
 .list .table tbody tr td:last-of-type:hover {
   background: var(--cream);
 }
 .list .table tfoot {
   font-weight: 700;
+  font-size: 18px;
 }
 .list .table.empty {
   display: none;
@@ -323,21 +524,26 @@ fieldset.wrong + .error {
   font-size: 110%;
 }
 .modal__content__header__checkbox {
-  border: 2px solid;
-  white-space: nowrap;
-  padding: 5px 10px;
-  text-align: center;
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
   font: inherit;
-  font-weight: 700;
-  font-size: inherit;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-flow: row;
-  gap: 5px;
+  gap: 10px;
 }
 .modal__content__header__checkbox:hover {
-  background: #ccc;
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }
 .modal__content__header__checkbox {
   height: 30px;
@@ -357,19 +563,24 @@ fieldset.wrong + .error {
 }
 .modal__content__answer > * {
   flex: 1;
-  border: 2px solid;
-  white-space: nowrap;
-  padding: 5px 10px;
-  text-align: center;
+  cursor: pointer;
+  background: var(--cream);
+  color: var(--text);
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
   font: inherit;
-  font-weight: 700;
-  font-size: inherit;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-flow: row;
-  gap: 5px;
+  gap: 10px;
 }
 .modal__content__answer > *:hover {
-  background: #ccc;
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
 }/*# sourceMappingURL=main.css.map */

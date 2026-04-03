@@ -2,14 +2,19 @@
 @use './mixins' as *;
 
 * {
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: Monospace;
-  padding: 20px;
+  font-family: 'cascadia-code',Monospace;
+  padding-top: 70px;
   input, button {
     font-family: Monospace;
+  }
+  form, .answer__section,.list {
+    padding: 20px var(--sp);
   }
 }
 .heading {

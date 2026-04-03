@@ -8,16 +8,21 @@
   gap: $g;
 }
 
-@mixin btn {
-  border: 2px solid;
-  white-space: nowrap;
-  padding: 5px 10px;
-  text-align: center;
+@mixin btn($c: var(--text), $bg:var(--cream)){
+  cursor: pointer;
+  background: $bg;
+  color: $c;
+  border: 1px solid;
+  padding: 5px 20px;
+  text-decoration: none;
   font: inherit;
-  font-weight: 700;
-  font-size: inherit;
-  @include df(center, center, row, 5px);
+  font-size: 15px;
+  transition: all .3s;
+  text-align: center;
+  @include df(center, center, row, 10px);
   &:hover {
-    background: #ccc;
+    background: $c;
+    border-color: $c;
+    color: #fff;
   }
 }
