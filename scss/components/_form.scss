@@ -2,6 +2,14 @@
 
 form {
   @include df(normal, normal, column);
+  @media (min-width: $mini-tab) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    column-gap: 20px;
+    @media (min-width: $desktop) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
 }
 
 fieldset {
@@ -101,6 +109,10 @@ fieldset.wrong {
     @include df(normal, center, row, 5px);
   }
 }
+
+
+/* -----ANSWER SECTION----- */
+
 
 .answer__section {
   @include df(normal, normal, column, 10px);

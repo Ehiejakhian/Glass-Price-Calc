@@ -17,6 +17,15 @@ body {
     padding: 20px var(--sp);
   }
 }
-.heading {
-  @include df(space-between, center, row wrap, 10px);
+
+main {
+  @include df(center, center, column);
+  form,.answer__section,.list {
+    width: 100%;
+    max-width: $desktop;
+    @media (min-width:$desktop) {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
 }
